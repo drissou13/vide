@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usine à Néant</title>
+    <style>
+        body {
+            background: #111;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            border: 2px solid #00ff00;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 0 15px #00ff00;
+        }
+
+        .progress-bar {
+            width: 300px;
+            height: 20px;
+            border: 1px solid #00ff00;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        #fill {
+            width: 0%;
+            height: 100%;
+            background: #00ff00;
+            transition: width 0.1s;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        button {
+            background: transparent;
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            padding: 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: #00ff00;
+            color: #111;
+        }
+
+        #status {
+            margin-top: 15px;
+            font-style: italic;
+            height: 20px;
+        }
+
+        .decor {
+            position: absolute;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>SYSTÈME DE GESTION DU VIDE</h2>
+        <div id="status">Initialisation du néant...</div>
+        
+        <div class="progress-bar">
+            <div id="fill"></div>
+        </div>
+
+        <div class="controls">
+            <button onclick="updateStatus('Optimisation de la patience...')">Optimiser</button>
+            <button onclick="resetProgress()">Réinitialiser le vide</button>
+            <button onclick="toggleInvisibility()">Rendre invisible</button>
+            <button onclick="generateError()">Générer erreur</button>
+        </div>
+    </div>
+
+    <div id="logs" style="margin-top: 20px; font-size: 0.8rem; color: #008800;"></div>
+
+    <script>
+        let progress = 0;
+        const fill = document.getElementById('fill');
+        const statusText = document.getElementById('status');
+        const logs = document.getElementById('logs');
+
+        // La barre de progression qui n'en finit jamais ou recule
+        setInterval(() => {
+            if (progress < 99) {
+                progress += Math.random() * 2;
+            } else {
+                progress = 95; // Elle n'atteint jamais 100%
+            }
+            fill.style.width = progress + '%';
+        }, 500);
+
+        function updateStatus(msg) {
+            statusText.textContent = msg;
+            addLog("Action requise : " + msg);
+        }
+
+        function resetProgress() {
+            progress = 0;
+            updateStatus("Vide réinitialisé avec succès.");
+        }
+
+        function toggleInvisibility() {
+            document.querySelector('.container').style.opacity = 
+                document.querySelector('.container').style.opacity === '0.1' ? '1' : '0.1';
+            addLog("Mode furtif activé/désactivé.");
+        }
+
+        function generateError() {
+            const errors = [
+                "Erreur 0x000 : Succès trop important",
+                "Fichier 'bonheur.exe' introuvable",
+                "Le processeur s'ennuie",
+                "Fuite de données imaginaires détectée"
+            ];
+            alert(errors[Math.floor(Math.random() * errors.length)]);
+        }
+
+        function addLog(text) {
+            const entry = document.createElement('div');
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${text}`;
+            logs.prepend(entry);
+            if (logs.childNodes.length > 5) logs.removeChild(logs.lastChild);
+        }
+    </script>
+</body>
+</html>
